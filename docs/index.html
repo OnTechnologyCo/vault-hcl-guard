@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault HCL Guard — Vault &amp; OpenBao Server Security Auditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Zero-Upload Client-Side Auditor · HashiCorp Vault &amp; OpenBao HCL</div>
+      <h1>Vault HCL Guard</h1>
+      <p class="subtitle">
+        Audit vault.hcl and openbao.hcl configs for tls_disable, disable_mlock, unauthenticated_metrics_access,
+        weak tls_min_version, wildcard listeners without mTLS, raw_storage_endpoint, dev storage, and unbounded lease TTLs.
+      </p>
+      <div class="actions">
+        <button id="loadVulnerableBtn" type="button" class="btn btn-secondary">Load Vulnerable HCL</button>
+        <button id="loadHardenedBtn" type="button" class="btn btn-primary">Load Hardened vault.hcl</button>
+        <label class="btn btn-outline" for="fileInput">Open Local .hcl</label>
+        <input id="fileInput" type="file" accept=".hcl,.conf,.txt,text/plain" hidden />
+        <button id="auditBtn" type="button" class="btn btn-accent">Run Audit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>vault.hcl / openbao.hcl</h2>
+        <span id="metaLine" class="meta-line">Ready</span>
+      </div>
+      <textarea id="hclInput" spellcheck="false" aria-label="Vault or OpenBao HCL configuration"></textarea>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Secrets Server Audit Report</h2>
+        <span id="scoreSummary" class="score-pill">0/100 (AT_RISK) · 0 finding(s)</span>
+      </div>
+      <div id="findingsList" class="findings-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>100% browser-local execution — your Vault/OpenBao configs never leave your machine.</span>
+    <a href="https://github.com/OnTechnologyCo/vault-hcl-guard" target="_blank" rel="noopener noreferrer">GitHub &amp; Python CLI</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
